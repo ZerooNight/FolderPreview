@@ -1,0 +1,72 @@
+<Window x:Class="FolderPreview.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:FolderPreview.Controls"
+        Title="資料夾預覽" Height="720" Width="1100"
+        Background="#F5F6F8" UseLayoutRounding="True">
+    <DockPanel>
+
+        <!-- 工具列 -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid Margin="10,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="BackButton" Grid.Column="0" Content="&#x2190;" ToolTip="上一頁 (Alt+←)"
+                        Width="32" Padding="0,5" IsEnabled="False" Click="BackButton_Click"/>
+                <Button x:Name="ForwardButton" Grid.Column="1" Content="&#x2192;" ToolTip="下一頁 (Alt+→)"
+                        Width="32" Padding="0,5" Margin="4,0,0,0" IsEnabled="False" Click="ForwardButton_Click"/>
+                <Button x:Name="UpButton" Grid.Column="2" Content="&#x2191;" ToolTip="上一層 (Alt+↑)"
+                        Width="32" Padding="0,5" Margin="4,0,8,0" IsEnabled="False" Click="UpButton_Click"/>
+
+                <TextBox x:Name="PathBox" Grid.Column="3" VerticalContentAlignment="Center"
+                         Padding="6,4" FontSize="13" KeyDown="PathBox_KeyDown"/>
+
+                <Button x:Name="BrowseButton" Grid.Column="4" Content="瀏覽…" Margin="8,0,0,0"
+                        Padding="14,5" Click="BrowseButton_Click"/>
+
+                <TextBlock Grid.Column="5" Text="排序：" VerticalAlignment="Center" Margin="16,0,4,0"/>
+                <ComboBox x:Name="SortBox" Grid.Column="6" Width="130" VerticalContentAlignment="Center"
+                          SelectionChanged="SortBox_SelectionChanged">
+                    <ComboBoxItem Content="名稱（自然排序）" IsSelected="True"/>
+                    <ComboBoxItem Content="名稱（遞減）"/>
+                    <ComboBoxItem Content="修改日期（最舊）"/>
+                    <ComboBoxItem Content="修改日期（最新）"/>
+                    <ComboBoxItem Content="大小（最小）"/>
+                    <ComboBoxItem Content="大小（最大）"/>
+                    <ComboBoxItem Content="類型"/>
+                </ComboBox>
+
+                <StackPanel Grid.Column="7" Orientation="Horizontal" Margin="16,0,0,0">
+                    <TextBlock Text="縮圖：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <Slider x:Name="SizeSlider" Width="120" Minimum="64" Maximum="256" Value="112"
+                            VerticalAlignment="Center" TickFrequency="16" IsSnapToTickEnabled="True"
+                            ValueChanged="SizeSlider_ValueChanged"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 狀態列 -->
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+            <Grid Margin="10,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Grid.Column="0" FontSize="12" Foreground="#555"/>
+                <TextBlock x:Name="CacheText" Grid.Column="1" FontSize="12" Foreground="#999"/>
+            </Grid>
+        </Border>
+
+        <!-- 縮圖網格 -->
+        <controls:ThumbnailGridControl x:Name="ThumbGrid"/>
+    </DockPanel>
+</Window>
